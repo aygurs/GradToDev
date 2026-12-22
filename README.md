@@ -1,105 +1,189 @@
-# GradToDev
+<div align="center">
+  <a href="https://aygurs.github.io/GradToDev/">
+    <img src="docs/readme-banner.svg" alt="GradToDev - build your dev foundations" width="880" />
+  </a>
 
-A simple, interactive revision tool for graduate and junior developers who want to build real confidence with JavaScript, TypeScript, APIs, frontend engineering and professional development fundamentals.
+  <h3>A little learning goes a long way.</h3>
 
-Whether you're preparing for interviews, reinforcing concepts after bootcamp, or bridging the gap between junior and mid-level expertise, GradToDev offers two main learning modes - flashcards and quizzes - to suit your learning style.
+A free, interactive study library for graduate and junior developers.
 
-## 📚 Learning Library
+  <a href="https://aygurs.github.io/GradToDev/">
+    <img src="docs/live-demo.svg" alt="Explore the live demo" width="190" />
+  </a>
 
-- **19 Topics**
-- **591 Flashcards** — Deep explanations with code examples
-- **565 Questions** — Multiple formats with instant feedback
+  <br /><br />
 
-## 🎯 Topics Covered
+![React](https://img.shields.io/badge/React-176648?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-176648?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-176648?style=flat-square&logo=vite&logoColor=white)
+![Lenis](https://img.shields.io/badge/Lenis-176648?style=flat-square&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-176648?style=flat-square&logo=css&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-176648?style=flat-square&logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-176648?style=flat-square&logoColor=white)
 
-### Core JavaScript & TypeScript
-- JavaScript Core Syntax
-- JavaScript Array Methods
-- JavaScript String Methods
-- Objects, Destructuring & Data Shaping
-- TypeScript Basics & Narrowing
-- TypeScript Generics & Utility Types
+**19 topics · 543 flashcards · 475 practice questions**
 
-### Async & APIs
-- Async JavaScript & Fetch
-- APIs & HTTP Basics
-- API Auth, Errors & Security Basics
+</div>
 
-### Frontend & UI
-- React & UI Engineering Patterns
-- Frontend Components, DOM & Events
-- HTML Semantics & Good Practices
-- CSS Layout, Styling & Animations
+## About
 
-### Professional Skills
-- Debugging, Testing & Code Quality
-- Professional Dev Workflow
-- Node.js, Tooling & Runtime Fundamentals
-- Web System Design Basics
-- DSA & Problem Solving
-- Security, Performance & Reliability
+As someone who moved into software engineering from a completely different field, I know how overwhelming it can feel trying to work out what you actually need to learn as a junior developer.
 
-## 🚀 Getting Started
+There are so many resources out there, but sometimes it's nice to have somewhere you can just sit down, revisit the fundamentals and see how much you actually understand.
 
-### Prerequisites
-- Node.js 16+
-- npm or yarn
+That's what I wanted GradToDev to be. I built it using React and TypeScript as a free, approachable study tool for graduates, juniors and anyone looking to refresh their development knowledge. It's also something I can come back to myself whenever I need a little refresher!
 
-### Installation & Development
+## What's in the study library?
+
+The library is split into four areas, covering 19 different topics.
+
+| Core JavaScript & TypeScript | Async & APIs |
+| :--- | :--- |
+| JavaScript Core Syntax | Async JavaScript & Fetch |
+| JavaScript Array Methods | APIs & HTTP Basics |
+| JavaScript String Methods | API Auth, Errors & Security Basics |
+| Objects, Destructuring & Data Shaping | |
+| TypeScript Basics & Narrowing | |
+| TypeScript Generics & Utility Types | |
+
+| Frontend & UI | Professional skills |
+| :--- | :--- |
+| HTML Semantics & Good Practices | Debugging, Testing & Code Quality |
+| CSS Layout, Styling & Animations | Professional Dev Workflow |
+| Frontend Components, DOM & Events | Node.js, Tooling & Runtime Fundamentals |
+| React & UI Engineering Patterns | DSA & Problem Solving |
+| | Web System Design Basics |
+| | Security, Performance & Reliability |
+
+There are two ways to study:
+
+- **Flashcards:** Work through definitions, explanations and code examples at your own pace.
+- **Questions:** Take a 25-question quiz for each topic, with a mixture of multiple-choice, typed-answer, true/false and scenario-based questions. You'll get feedback as you go and can review your answers at the end.
+
+I wanted the questions to go beyond memorising syntax or definitions. A lot of them involve reading code, figuring out what went wrong or deciding how you would approach a problem in a real project.
+
+## A few things I focused on
+
+### Design and accessibility
+
+I wanted GradToDev to feel more like a little study library than a typical tech website. Each topic has its own colourful book cover, with a simple illustration or icon to help identify it.
+
+- Kept the colours, typography, spacing and controls consistent using shared CSS tokens and reusable components.
+- Added clear keyboard focus indicators, semantic HTML, accessible form labels and a skip-to-content link.
+- Respected reduced-motion preferences when using Lenis for smooth scrolling.
+- Made long code examples scroll independently, so they don't break the layout on smaller screens.
+- Reserved space for the scrollbar to prevent the content jumping sideways between study modes.
+
+### Performance
+
+Because the library contains quite a lot of content, I didn't want users downloading every flashcard and question just to browse the homepage.
+
+- Split the learning materials into individual topic files and lazy-load the content when it's needed.
+- Kept the topic catalogue lightweight so searching and navigation stay simple.
+- Used locally hosted Inter typography and lightweight SVG illustrations.
+- Kept animations subtle and avoided unnecessary animation libraries.
+
+Following the optimisation, the initial homepage transfer size dropped from around 193 KiB to 120 KiB in local Lighthouse tests.
+
+### Code organisation
+
+I tried to keep the project straightforward, without adding extra architectural complexity that it doesn't need.
+
+- Enabled strict TypeScript and unused-code checks.
+- Reused components for topic cards, book covers, navigation, progress indicators and study layouts.
+- Kept the learning content separate from the components that render it, so new topics are easy to add.
+- Used Flexbox for most one-dimensional layouts and CSS Grid for the card layouts.
+- Added ESLint, Prettier, Vitest and Playwright to keep the code consistent and help catch regressions.
+
+## Lighthouse results
+
+<div align="center">
+  <img src="docs/lighthouse-scores.svg" alt="Lighthouse audit: 100 Performance, 100 Accessibility, 100 Best Practices and 100 SEO" width="880" />
+</div>
+
+I'm really happy that GradToDev achieved **100 in all four Lighthouse categories** on both desktop and mobile in the latest local production build.
+
+| Metric | Desktop | Mobile |
+| :--- | ---: | ---: |
+| Performance | 100 | 100 |
+| First Contentful Paint (FCP) | 0.2 s | 0.8 s |
+| Largest Contentful Paint (LCP) | 0.4 s | 0.8 s |
+| Total Blocking Time (TBT) | 0 ms | 0 ms |
+| Cumulative Layout Shift (CLS) | 0 | 0 |
+| Speed Index | 0.2 s | 0.8 s |
+
+*Lighthouse results from local production-build audits on 22 December 2026. Scores can vary across devices and conditions, and automated accessibility checks do not replace a manual audit.*
+
+## Technology
+
+| Technology | Used for |
+| :--- | :--- |
+| React + TypeScript | Components, state and interaction |
+| Vite | Development, production builds and code splitting |
+| CSS | Shared design tokens, Flexbox and Grid |
+| Lenis | Smooth wheel scrolling |
+| Inter (Fontsource) | Locally hosted typography |
+| Lucide React | Interface and topic icons |
+| ESLint + Prettier | Code quality and formatting |
+| Vitest + Playwright | Unit tests and browser regression tests |
+
+## Getting started
+
+You'll need Node.js 22.12+ (or Node.js 24 LTS) and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The app will open at `http://localhost:5173`
+Vite will open the site at [http://localhost:5173/GradToDev/](http://localhost:5173/GradToDev/).
 
-### Building for Production
+Build and preview the production site:
 
 ```bash
 npm run build
+npm run preview
 ```
 
-Output files are in the `dist/` directory, ready to deploy.
+## Code quality and testing
 
-## 🛠 Tech Stack
-
-- **Framework**: React 18 + TypeScript
-- **Build Tool**: Vite
-- **Styling**: CSS with CSS Grid & Flexbox
-- **Type Safety**: Full TypeScript coverage for type safety and IDE support
-
-## 📁 Project Structure
-
-```
-src/
-├── components/        # Reusable UI components
-├── pages/            # Full page layouts
-├── data/             # Learning content (topics, flashcards, questions)
-├── types/            # TypeScript interfaces
-├── utils/            # Utility functions
-├── App.tsx           # Main app component
-└── main.tsx          # Entry point
+```bash
+npm run lint
+npm test
 ```
 
-## 💡 How to Use
+The unit tests check answer grading, content integrity, topic counts and selected JavaScript examples.
 
-1. **Select a Topic** — Browse the curated list of 19 topics
-2. **Choose Your Mode** — Study flashcards or test with questions
-3. **Flashcard Mode** — Flip cards to reveal answers with detailed explanations
-4. **Question Mode** — Answer questions and get immediate feedback with explanations
-5. **Track Progress** — See your results and revisit weak areas
+To run the browser tests, build the site and install the Chromium browser once:
 
-## 🔧 Extending the Content
-
-To add new topics, flashcards or questions, edit `src/data/topics.ts`. Each topic follows this structure:
-
-```typescript
-{
-  id: "unique-id",
-  title: "Topic Title",
-  description: "Brief description...",
-  flashcards: [ /* card objects */ ],
-  questions: [ /* question objects */ ]
-}
+```bash
+npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
+
+The browser tests cover searching and navigation, keyboard access, flashcard interactions, quiz scoring and reviewing results, including a 320px-wide mobile layout.
+
+Use `npm run format` to format application code and CSS, or `npm run format:check` to check formatting.
+
+## Adding learning content
+
+The individual topic files live in [`src/data/topics/`](src/data/topics/). Each contains the flashcards and practice questions for a topic.
+
+To add a topic, create its content file, register its title and counts in the catalogue, add it to a category and choose a book design in `src/data/library.ts`. Run the unit tests to make sure the content and counts are consistent.
+
+For typed answers, the grader accepts the expected answer and any explicitly listed alternatives. Code punctuation and case are preserved, while natural-language concepts can opt into case-insensitive matching.
+
+A few useful references for maintaining the learning material: [MDN](https://developer.mozilla.org/en-US/), [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html), [React Learn](https://react.dev/learn), [Node.js documentation](https://nodejs.org/en/learn) and [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/).
+
+## Deployment
+
+The project is configured to deploy to GitHub Pages. Whenever changes are pushed to `main`, GitHub Actions installs the dependencies, runs ESLint and the unit tests, builds the project and publishes the contents of `dist/`.
+
+You can find the workflow in [`.github/workflows/`](.github/workflows/).
+
+---
+
+<div align="center">
+  <sub>Designed and developed by <a href="https://aydev.site">Aydin Gursoy · aydev.</a></sub>
+</div>

@@ -1,12 +1,14 @@
-import { useState } from 'react';
-import { Flashcard } from '../types/index';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import type { Flashcard } from '../types';
+import { FormattedText } from './FormattedText';
+import { Progress } from './StudyUI';
 
 interface FlashcardViewerProps {
   flashcards: Flashcard[];
   currentIndex: number;
   onNext: () => void;
   onPrevious: () => void;
-  onBack: () => void;
 }
 
 export function FlashcardViewer({
@@ -14,78 +16,84 @@ export function FlashcardViewer({
   currentIndex,
   onNext,
   onPrevious,
-  onBack,
 }: FlashcardViewerProps) {
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const answerHeading = useRef<HTMLHeadingElement>(null);
+  const previousIndex = useRef(currentIndex);
   const card = flashcards[currentIndex];
-  const isFirstCard = currentIndex === 0;
-  const isLastCard = currentIndex === flashcards.length - 1;
+  const first = currentIndex === 0;
+  const last = currentIndex === flashcards.length - 1;
 
-  const handleNextClick = () => {
-    setIsFlipped(false);
-    onNext();
-  };
+  useEffect(() => {
+    if (previousIndex.current !== currentIndex) {
+      heading.current?.focus();
+      previousIndex.current = currentIndex;
+    }
+  }, [currentIndex]);
 
-  const handlePreviousClick = () => {
-    setIsFlipped(false);
-    onPrevious();
+  useEffect(() => {
+    if (revealed) answerHeading.current?.focus();
+  }, [revealed]);
+
+  if (!card) return <p>No flashcards are available for this topic yet.</p>;
+
+  const move = (callback: () => void) => {
+    setRevealed(false);
+    callback();
   };
 
   return (
-    <div className="flashcard-viewer">
-      <div className="flashcard-header">
-        <button className="back-button" onClick={onBack}>
-          ← Back
-        </button>
-        <div className="flashcard-title-group">
-          <p className="eyebrow">Flashcards</p>
-          <h2>Build the concept first</h2>
-        </div>
-        <div className="card-counter">
-          {currentIndex + 1} / {flashcards.length}
-        </div>
-      </div>
-
-      <div className="progress-track" aria-hidden="true">
-        <div
-          className="progress-fill"
-          style={{ width: `${((currentIndex + 1) / flashcards.length) * 100}%` }}
-        />
-      </div>
-
-      <div className="flashcard-content">
-        <div className={`flashcard ${isFlipped ? 'flipped' : ''}`}>
-          <div className="flashcard-inner">
-            <div className="flashcard-front">
-              <p className="flashcard-label">Question</p>
-              <p className="flashcard-text">{card.front}</p>
+    <section className="flashcard-viewer" aria-label="Flashcard practice">
+      <Progress current={currentIndex + 1} total={flashcards.length} label="Card" />
+      <article className="flashcard panel">
+        <p className="section-label">Question</p>
+        <h2 ref={heading} tabIndex={-1} className="flashcard-prompt">
+          {card.front}
+        </h2>
+        <div id="flashcard-answer" hidden={!revealed} className="flashcard-answer">
+          <h3 ref={answerHeading} tabIndex={-1}>
+            Answer
+          </h3>
+          <FormattedText text={card.back} />
+          {card.example && (
+            <div className="example-block">
+              <p className="example-block-label">Example</p>
+              <pre className="code-snippet" tabIndex={0} data-lenis-prevent>
+                <code>{card.example}</code>
+              </pre>
             </div>
-            <div className="flashcard-back">
-              <p className="flashcard-label">Answer</p>
-              <p className="flashcard-text">{card.back}</p>
-              {card.example && (
-                <div className="flashcard-example">
-                  <p className="example-label">Example:</p>
-                  <pre>{card.example}</pre>
-                </div>
-              )}
-            </div>
-          </div>
+          )}
         </div>
-
-        <button className="flip-button" onClick={() => setIsFlipped(!isFlipped)}>
-          {isFlipped ? 'Hide Answer' : 'Show Answer'}
+        {!revealed && (
+          <p className="muted flashcard-hint">
+            Think through your answer, then reveal it to check your understanding.
+          </p>
+        )}
+        <button
+          className="button button-secondary reveal-button"
+          aria-expanded={revealed}
+          aria-controls="flashcard-answer"
+          onClick={() => setRevealed((value) => !value)}
+        >
+          {revealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+          {revealed ? 'Hide answer' : 'Show answer'}
+        </button>
+      </article>
+      <div className="study-actions">
+        <button
+          className="button button-secondary"
+          disabled={first}
+          onClick={() => move(onPrevious)}
+        >
+          <ArrowLeft aria-hidden="true" />
+          Previous
+        </button>
+        <button className="button button-primary" disabled={last} onClick={() => move(onNext)}>
+          Next card
+          <ArrowRight aria-hidden="true" />
         </button>
       </div>
-
-      <div className="flashcard-navigation">
-        <button className="nav-button" onClick={handlePreviousClick} disabled={isFirstCard}>
-          ← Previous
-        </button>
-        <button className="nav-button" onClick={handleNextClick} disabled={isLastCard}>
-          Next →
-        </button>
-      </div>
-    </div>
+    </section>
   );
 }

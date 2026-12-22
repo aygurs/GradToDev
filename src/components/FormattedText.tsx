@@ -3,7 +3,7 @@ interface FormattedTextProps {
   className?: string;
 }
 
-function renderInlineCode(text: string) {
+export function renderInlineCode(text: string) {
   const parts = text.split(/(`[^`]+`)/g);
 
   return parts.map((part, index) => {
@@ -24,19 +24,21 @@ function looksLikeCode(text: string) {
 
   if (!trimmed) return false;
 
-  return /[{};=<>]/.test(trimmed)
-    || trimmed.startsWith('const ')
-    || trimmed.startsWith('let ')
-    || trimmed.startsWith('function ')
-    || trimmed.startsWith('type ')
-    || trimmed.startsWith('interface ')
-    || trimmed.startsWith('class ')
-    || trimmed.startsWith('if ')
-    || trimmed.startsWith('for ')
-    || trimmed.startsWith('@media')
-    || trimmed.startsWith('@keyframes')
-    || trimmed.includes('=>')
-    || trimmed.includes(': ');
+  return (
+    /[{};=<>]/.test(trimmed) ||
+    trimmed.startsWith('const ') ||
+    trimmed.startsWith('let ') ||
+    trimmed.startsWith('function ') ||
+    trimmed.startsWith('type ') ||
+    trimmed.startsWith('interface ') ||
+    trimmed.startsWith('class ') ||
+    trimmed.startsWith('if ') ||
+    trimmed.startsWith('for ') ||
+    trimmed.startsWith('@media') ||
+    trimmed.startsWith('@keyframes') ||
+    trimmed.includes('=>') ||
+    trimmed.includes(': ')
+  );
 }
 
 export function FormattedText({ text, className }: FormattedTextProps) {
@@ -57,7 +59,9 @@ export function FormattedText({ text, className }: FormattedTextProps) {
             <div key={index} className="example-block">
               <p className="example-block-label">Example:</p>
               {exampleCode ? (
-                <pre className="code-snippet"><code>{exampleCode}</code></pre>
+                <pre className="code-snippet" tabIndex={0} data-lenis-prevent>
+                  <code>{exampleCode}</code>
+                </pre>
               ) : null}
             </div>
           );
@@ -65,7 +69,9 @@ export function FormattedText({ text, className }: FormattedTextProps) {
 
         if (looksLikeCode(trimmedBlock) && trimmedBlock.includes('\n')) {
           return (
-            <pre key={index} className="code-snippet"><code>{trimmedBlock}</code></pre>
+            <pre key={index} className="code-snippet" tabIndex={0} data-lenis-prevent>
+              <code>{trimmedBlock}</code>
+            </pre>
           );
         }
 

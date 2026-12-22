@@ -15,16 +15,25 @@ export type Question = {
   options?: string[];
   correctAnswer: string;
   acceptedAnswers?: string[];
+  caseInsensitive?: boolean;
   explanation: string;
 };
 
-export type Topic = {
+export type TopicSummary = {
   id: string;
   title: string;
   description: string;
+  flashcardCount: number;
+  questionCount: number;
+};
+
+export type TopicContent = {
   flashcards: Flashcard[];
   questions: Question[];
 };
+
+export type Topic = TopicSummary & TopicContent;
+export type StudyMode = 'flashcards' | 'questions';
 
 // Quiz progress and results
 export type QuizResult = {
@@ -35,6 +44,3 @@ export type QuizResult = {
   isCorrect: boolean;
   explanation: string;
 };
-
-// Navigation state
-export type Page = 'topic-select' | 'mode-select' | 'flashcards' | 'questions' | 'results';

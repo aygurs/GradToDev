@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { Topic, QuizResult } from '../types/index';
+import type { Topic, QuizResult } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
-import { isAnswerCorrect } from '../utils';
+import { isAnswerCorrect } from '../utils/answers';
 import { ResultsSummary } from '../components/ResultsSummary';
 
 interface QuestionsPageProps {
   topic: Topic;
-  onBackClick: () => void;
 }
 
 const shuffleArray = <T,>(array: T[]): T[] => {
@@ -26,9 +25,9 @@ const shuffleQuestionOptions = (questions: Topic['questions']) =>
     options: question.options ? shuffleArray(question.options) : question.options,
   }));
 
-export function QuestionsPage({ topic, onBackClick }: QuestionsPageProps) {
+export function QuestionsPage({ topic }: QuestionsPageProps) {
   const [shuffledQuestions, setShuffledQuestions] = useState(() =>
-    shuffleQuestionOptions(topic.questions)
+    shuffleQuestionOptions(topic.questions),
   );
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -67,37 +66,22 @@ export function QuestionsPage({ topic, onBackClick }: QuestionsPageProps) {
     setQuizComplete(false);
   };
 
-  const handleBackToTopics = () => {
-    onBackClick();
-  };
-
-  if (quizComplete) {
-    return (
-      <div className="page questions-page">
-        <ResultsSummary
-          results={quizResults}
-          topicTitle={topic.title}
-          onBackToTopics={handleBackToTopics}
-          onRetakeQuiz={handleRetakeQuiz}
-        />
-      </div>
-    );
-  }
-
-  return (
-    <div className="page questions-page">
-      <div className="questions-container">
-        <button className="back-button" onClick={onBackClick}>
-          ← Back
-        </button>
-
-        <QuestionCard
-          question={currentQuestion}
-          questionNumber={currentQuestionIndex + 1}
-          totalQuestions={shuffledQuestions.length}
-          onSubmitAnswer={handleSubmitAnswer}
-        />
-      </div>
-    </div>
+  return quizComplete ? (
+    <ResultsSummary
+      results={quizResults}
+      topicTitle={topic.title}
+      onRetakeQuiz={handleRetakeQuiz}
+      topicId={topic.id}
+    />
+  ) : currentQuestion ? (
+    <QuestionCard
+      key={currentQuestion.id}
+      question={currentQuestion}
+      questionNumber={currentQuestionIndex + 1}
+      totalQuestions={shuffledQuestions.length}
+      onSubmitAnswer={handleSubmitAnswer}
+    />
+  ) : (
+    <p>No practice questions are available for this topic yet.</p>
   );
 }

@@ -1,27 +1,12 @@
-import { Topic } from '../types/index';
+import type { TopicSummary } from '../types';
+import { TopicHeader } from '../components/StudyUI';
 import { ModeSelector } from '../components/ModeSelector';
 
-interface TopicModePageProps {
-  topic: Topic;
-  onSelectFlashcards: () => void;
-  onSelectQuestions: () => void;
-  onBackClick: () => void;
-}
-
-export function TopicModePage({
-  topic,
-  onSelectFlashcards,
-  onSelectQuestions,
-  onBackClick,
-}: TopicModePageProps) {
+export function TopicModePage({ topic }: { topic: TopicSummary }) {
   return (
-    <div className="page topic-mode-page">
-      <ModeSelector
-        topicTitle={topic.title}
-        onFlashcardsClick={onSelectFlashcards}
-        onQuestionsClick={onSelectQuestions}
-        onBackClick={onBackClick}
-      />
+    <div className="page study-page">
+      <TopicHeader topic={topic} />
+      <ModeSelector topic={topic} />
     </div>
   );
 }

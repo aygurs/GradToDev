@@ -1,36 +1,15 @@
 import { useState } from 'react';
-import { Topic } from '../types/index';
+import type { Topic } from '../types';
 import { FlashcardViewer } from '../components/FlashcardViewer';
 
-interface FlashcardsPageProps {
-  topic: Topic;
-  onBackClick: () => void;
-}
-
-export function FlashcardsPage({ topic, onBackClick }: FlashcardsPageProps) {
+export function FlashcardsPage({ topic }: { topic: Topic }) {
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  const handleNext = () => {
-    if (currentIndex < topic.flashcards.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
-    }
-  };
-
   return (
-    <div className="page flashcards-page">
-      <FlashcardViewer
-        flashcards={topic.flashcards}
-        currentIndex={currentIndex}
-        onNext={handleNext}
-        onPrevious={handlePrevious}
-        onBack={onBackClick}
-      />
-    </div>
+    <FlashcardViewer
+      flashcards={topic.flashcards}
+      currentIndex={currentIndex}
+      onNext={() => setCurrentIndex((index) => Math.min(index + 1, topic.flashcards.length - 1))}
+      onPrevious={() => setCurrentIndex((index) => Math.max(index - 1, 0))}
+    />
   );
 }

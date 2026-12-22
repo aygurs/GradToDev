@@ -1,28 +1,24 @@
-import { Topic } from '../types/index';
+import { ArrowRight } from 'lucide-react';
+import type { TopicSummary } from '../types';
+import { BookCover } from './BookCover';
+import { topicHref } from '../utils/navigation';
 
-interface TopicCardProps {
-  topic: Topic;
-  index: number;
-  onClick: () => void;
-}
-
-const topicIcons = ['🧠', '⚡', '🧩', '🔁', '🧪', '🌐', '🔐', '🎛️', '🛠️', '✅', '🏗️', '🚀', '🧭'];
-
-export function TopicCard({ topic, index, onClick }: TopicCardProps) {
+export function TopicCard({ topic }: { topic: TopicSummary }) {
   return (
-    <button className="topic-card" onClick={onClick} type="button">
-      <span className="topic-icon" aria-hidden="true">
-        {topicIcons[index % topicIcons.length]}
-      </span>
-      <div className="topic-card-content">
-        <h3>{topic.title}</h3>
-        <p>{topic.description}</p>
-        <div className="topic-stats">
-          <span>{topic.flashcards.length} flashcards</span>
-          <span>{topic.questions.length} questions</span>
+    <article className="topic-card">
+      <a href={topicHref(topic.id)} className="topic-link">
+        <BookCover topicId={topic.id} />
+        <div className="topic-card-content">
+          <h3>{topic.title}</h3>
+          <p className="topic-stats">
+            {topic.flashcardCount} flashcards <span aria-hidden="true">·</span>{' '}
+            {topic.questionCount} questions
+          </p>
+          <span className="topic-action">
+            Start studying <ArrowRight aria-hidden="true" />
+          </span>
         </div>
-      </div>
-      <span className="topic-arrow" aria-hidden="true">→</span>
-    </button>
+      </a>
+    </article>
   );
 }

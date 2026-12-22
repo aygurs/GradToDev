@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="205" viewBox="0 0 280 205" fill="none">
+  <ellipse cx="139" cy="182" rx="123" ry="15" fill="#e3eee4"/>
+  <g stroke="#176648" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Bottom book -->
+    <g transform="translate(19 114)">
+      <path d="M19 39 57 3H218L180 39Z" fill="#d1e5d3"/>
+      <path d="m180 39 38-36v27l-38 36Z" fill="#a9cdb0"/>
+      <path d="M19 39h161v27H19C-1 66-1 39 19 39Z" fill="#c4ddc8"/>
+      <path d="M19 44h161v17H19C6 61 6 44 19 44Z" fill="#fffefa"/>
+      <path d="m180 44 38-35v16l-38 36Z" fill="#f0f5ed"/>
+      <path d="M180 44v17"/>
+    </g>
+    <!-- Middle book -->
+    <g transform="translate(28 82)">
+      <path d="M19 39 57 3H218L180 39Z" fill="#b7d7be"/>
+      <path d="m180 39 38-36v27l-38 36Z" fill="#80b492"/>
+      <path d="M19 39h161v27H19C-1 66-1 39 19 39Z" fill="#9bc9a8"/>
+      <path d="M19 44h161v17H19C6 61 6 44 19 44Z" fill="#fffefa"/>
+      <path d="m180 44 38-35v16l-38 36Z" fill="#f0f5ed"/>
+      <path d="M180 44v17"/>
+    </g>
+    <!-- Top coding book -->
+    <g transform="translate(22 49)">
+      <path d="m180 39 38-36v27l-38 36Z" fill="#176648"/>
+      <path d="M19 39h161v27H19C-1 66-1 39 19 39Z" fill="#176648"/>
+      <path d="M19 44h161v17H19C6 61 6 44 19 44Z" fill="#fffefa"/>
+      <path d="m180 44 38-35v16l-38 36Z" fill="#f0f5ed"/>
+      <path d="M19 39 57 3H218L180 39Z" fill="#237552"/>
+      <path d="M31 36 60 8" stroke="#b8dbc1" stroke-width="1.7"/>
+      <g transform="translate(122 21) scale(.9)" stroke="#fffefa" stroke-width="4">
+        <path d="m-12-10-13 10 13 10m24-20 13 10-13 10M5-13-5 13"/>
+      </g>
+    </g>
+    <!-- Ribbon tucked into the lower book -->
+    <path d="M104 156h19v34l-9.5-7-9.5 7Z" fill="#9bc9a8"/>
+    <!-- Small accent marks -->
+    <path d="m230 32 4-13m9 18 11-10m-5 22 14-3" stroke-width="3"/>
+  </g>
+</svg>

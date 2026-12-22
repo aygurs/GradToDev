@@ -1,41 +1,51 @@
-interface ModeSelectorProps {
-  topicTitle: string;
-  onFlashcardsClick: () => void;
-  onQuestionsClick: () => void;
-  onBackClick: () => void;
-}
+import { ArrowRight, Layers, CircleHelp } from 'lucide-react';
+import type { TopicSummary } from '../types';
+import { topicHref } from '../utils/navigation';
 
-export function ModeSelector({
-  topicTitle,
-  onFlashcardsClick,
-  onQuestionsClick,
-  onBackClick,
-}: ModeSelectorProps) {
+export function ModeSelector({ topic }: { topic: TopicSummary }) {
+  const modes = [
+    {
+      id: 'flashcards' as const,
+      title: 'Flashcards',
+      count: topic.flashcardCount,
+      label: 'cards',
+      description: 'Review definitions, explanations and code examples at your own pace.',
+      icon: Layers,
+      action: 'Review flashcards',
+    },
+    {
+      id: 'questions' as const,
+      title: 'Questions',
+      count: topic.questionCount,
+      label: 'questions',
+      description: 'Test your understanding with practice questions and instant feedback.',
+      icon: CircleHelp,
+      action: 'Start quiz',
+    },
+  ];
   return (
-    <div className="mode-selector">
-      <div className="mode-container">
-        <button className="back-button" onClick={onBackClick}>
-          ← Back
-        </button>
-
-        <p className="eyebrow mode-space">Study mode</p>
-        <h2>{topicTitle}</h2>
-        <p className="mode-intro">Start with the cards to understand the idea, then answer questions to check recall.</p>
-
-        <div className="mode-buttons">
-          <button className="mode-button flashcards-button" onClick={onFlashcardsClick}>
-            <span className="mode-icon">📇</span>
-            <span className="mode-title">Flashcards</span>
-            <span className="mode-description">Review key concepts in simple language</span>
-          </button>
-
-          <button className="mode-button questions-button" onClick={onQuestionsClick}>
-            <span className="mode-icon">🎯</span>
-            <span className="mode-title">Questions</span>
-            <span className="mode-description">Answer, learn, and see your score</span>
-          </button>
-        </div>
+    <section className="mode-section" aria-labelledby="study-mode">
+      <h2 id="study-mode" className="section-heading">
+        Choose how to study
+      </h2>
+      <div className="mode-grid">
+        {modes.map(({ id, title, count, label, description, icon: Icon, action }) => (
+          <a key={id} className="mode-card panel" href={topicHref(topic.id, id)}>
+            <span className="mode-icon">
+              <Icon aria-hidden="true" />
+            </span>
+            <h3>{title}</h3>
+            <p className="resource-count">
+              {count} {label}
+            </p>
+            <p>{description}</p>
+            <span className="topic-action">
+              {action}
+              <ArrowRight aria-hidden="true" />
+            </span>
+          </a>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }

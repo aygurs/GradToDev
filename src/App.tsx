@@ -1,75 +1,63 @@
-import { useState } from 'react';
-import { Topic, Page } from './types/index';
+import { useEffect, useRef, useState } from 'react';
 import { topics } from './data/topics';
+import { categories, getCategory } from './data/library';
+import { Sidebar } from './components/Sidebar';
 import { TopicSelectPage } from './pages/TopicSelectPage';
 import { TopicModePage } from './pages/TopicModePage';
-import { FlashcardsPage } from './pages/FlashcardsPage';
-import { QuestionsPage } from './pages/QuestionsPage';
+import { TopicStudyPage } from './pages/TopicStudyPage';
+import { usePageFocus, useSmoothScroll } from './hooks/useMotion';
 
 function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('topic-select');
-  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
+  const [route, setRoute] = useState(() => window.location.hash || '#/');
+  useEffect(() => {
+    const onHashChange = () => setRoute(window.location.hash || '#/');
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
-  const handleSelectTopic = (topic: Topic) => {
-    setSelectedTopic(topic);
-    setCurrentPage('mode-select');
-  };
+  const [, section, id, mode] = route.replace(/^#/, '').split('/');
+  const topic = section === 'topic' ? topics.find((item) => item.id === id) : undefined;
+  const category =
+    section === 'category'
+      ? categories.find((item) => item.id === id)
+      : topic
+        ? getCategory(topic.id)
+        : undefined;
+  const main = useRef<HTMLElement>(null);
+  useSmoothScroll(route);
+  usePageFocus(route, main);
 
-  const handleSelectFlashcards = () => {
-    setCurrentPage('flashcards');
-  };
-
-  const handleSelectQuestions = () => {
-    setCurrentPage('questions');
-  };
-
-  const handleBackToTopics = () => {
-    setSelectedTopic(null);
-    setCurrentPage('topic-select');
-  };
-
-  const handleBackToMode = () => {
-    setCurrentPage('mode-select');
-  };
+  useEffect(() => {
+    document.title = topic
+      ? `${topic.title} | GradToDev`
+      : category
+        ? `${category.title} | GradToDev`
+        : 'GradToDev - Your study library';
+  }, [topic, category]);
 
   return (
     <div className="app">
-        {currentPage === 'topic-select' && (
-          <TopicSelectPage
-            topics={topics}
-            onSelectTopic={handleSelectTopic}
-          />
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={(event) => {
+          event.preventDefault();
+          main.current?.focus();
+          main.current?.scrollIntoView({ block: 'start' });
+        }}
+      >
+        Skip to content
+      </a>
+      <Sidebar activeCategory={category?.id} isLibrary={!topic} routeKey={route} />
+      <main id="main-content" tabIndex={-1} ref={main} className="main-content">
+        {!topic ? (
+          <TopicSelectPage key={category?.id ?? 'all'} topics={topics} categoryId={category?.id} />
+        ) : mode === 'flashcards' || mode === 'questions' ? (
+          <TopicStudyPage key={topic.id} topic={topic} mode={mode} />
+        ) : (
+          <TopicModePage key={route} topic={topic} />
         )}
-
-        {currentPage === 'mode-select' && selectedTopic && (
-          <TopicModePage
-            topic={selectedTopic}
-            onSelectFlashcards={handleSelectFlashcards}
-            onSelectQuestions={handleSelectQuestions}
-            onBackClick={handleBackToTopics}
-          />
-        )}
-
-        {currentPage === 'flashcards' && selectedTopic && (
-          <FlashcardsPage
-            topic={selectedTopic}
-            onBackClick={handleBackToMode}
-          />
-        )}
-
-        {currentPage === 'questions' && selectedTopic && (
-          <QuestionsPage
-            topic={selectedTopic}
-            onBackClick={handleBackToMode}
-          />
-        )}
-
-      <footer className="site-footer">
-        <a href="https://aydev.site" target="_blank" rel="noreferrer">
-          aydev
-        </a>
-        <span>© 2026</span>
-      </footer>
+      </main>
     </div>
   );
 }

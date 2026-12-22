@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Question } from '../types/index';
-import { isAnswerCorrect } from '../utils';
-import { FormattedText } from './FormattedText';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import type { Question } from '../types';
+import { isAnswerCorrect } from '../utils/answers';
+import { FormattedText, renderInlineCode } from './FormattedText';
+import { Progress } from './StudyUI';
 
 interface QuestionCardProps {
   question: Question;
@@ -18,120 +20,123 @@ export function QuestionCard({
 }: QuestionCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [showExplanation, setShowExplanation] = useState(false);
-
-  useEffect(() => {
-    setSelectedAnswer('');
-    setSubmitted(false);
-    setShowExplanation(false);
-  }, [question.id]);
-
+  const promptRef = useRef<HTMLHeadingElement>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const hasOptions = Boolean(question.options?.length);
   const isCorrect = isAnswerCorrect(question, selectedAnswer);
 
-  const handleSubmit = () => {
-    if (!selectedAnswer.trim()) return;
-    setSubmitted(true);
-    setShowExplanation(true);
-  };
-
-  const handleNext = () => {
-    onSubmitAnswer(selectedAnswer);
-  };
+  useEffect(() => {
+    promptRef.current?.focus({ preventScroll: questionNumber === 1 });
+  }, [questionNumber]);
+  useEffect(() => {
+    if (submitted) feedbackRef.current?.focus();
+  }, [submitted]);
 
   return (
-    <div className="question-card">
-      <div className="question-header">
-        <p className="eyebrow">Knowledge check</p>
-        <h2>Question {questionNumber} of {totalQuestions}</h2>
-      </div>
-
-      <div className="progress-track" aria-hidden="true">
-        <div
-          className="progress-fill"
-          style={{ width: `${(questionNumber / totalQuestions) * 100}%` }}
-        />
-      </div>
-
-      <div className="question-content">
-        <div className="question-type-pill">{question.type ?? 'multiple-choice'}</div>
-        <FormattedText text={question.prompt} className="question-prompt" />
-
+    <section className="question-card" aria-label="Practice questions">
+      <Progress current={questionNumber} total={totalQuestions} label="Question" />
+      <form
+        className="question-content panel"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!submitted && selectedAnswer.trim()) setSubmitted(true);
+        }}
+      >
+        <h2 ref={promptRef} tabIndex={-1} className="question-title">
+          Question {questionNumber}
+        </h2>
+        <div id="question-prompt">
+          <FormattedText text={question.prompt} className="question-prompt" />
+        </div>
         {hasOptions ? (
-          <div className="options-group">
-            {question.options!.map((option) => (
-              <label key={option} className="option-label">
-                <input
-                  type="radio"
-                  name="answer"
-                  value={option}
-                  checked={selectedAnswer === option}
-                  onChange={(e) => setSelectedAnswer(e.target.value)}
-                  disabled={submitted}
-                />
-                <div className={`option-text ${submitted && isAnswerCorrect(question, option) ? 'correct' : ''} ${submitted && selectedAnswer === option && !isCorrect ? 'incorrect' : ''}`}>
-                  <FormattedText text={option} />
-                </div>
-              </label>
-            ))}
-          </div>
+          <fieldset className="options-group" aria-describedby="question-prompt">
+            <legend className="sr-only">Select your answer</legend>
+            {question.options!.map((option, index) => {
+              const correct = submitted && isAnswerCorrect(question, option);
+              const incorrect = submitted && selectedAnswer === option && !isCorrect;
+              return (
+                <label
+                  key={index}
+                  className={`option-label ${selectedAnswer === option ? 'selected' : ''} ${correct ? 'correct' : ''} ${incorrect ? 'incorrect' : ''}`}
+                >
+                  <input
+                    type="radio"
+                    name="answer"
+                    value={option}
+                    checked={selectedAnswer === option}
+                    disabled={submitted}
+                    onChange={(event) => setSelectedAnswer(event.target.value)}
+                  />
+                  <span className="option-text">{renderInlineCode(option)}</span>
+                  {correct && (
+                    <span className="answer-status">
+                      <CheckCircle2 aria-hidden="true" />
+                      Correct answer
+                    </span>
+                  )}
+                  {incorrect && (
+                    <span className="answer-status">
+                      <XCircle aria-hidden="true" />
+                      Your answer
+                    </span>
+                  )}
+                </label>
+              );
+            })}
+          </fieldset>
         ) : (
           <div className="typed-answer-group">
             <label htmlFor={`answer-${question.id}`}>Type your answer</label>
             <input
               id={`answer-${question.id}`}
-              className="typed-answer-input"
               value={selectedAnswer}
               onChange={(event) => setSelectedAnswer(event.target.value)}
               disabled={submitted}
-              placeholder="Example: response.ok"
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' && selectedAnswer.trim() && !submitted) {
-                  handleSubmit();
-                }
-              }}
+              aria-describedby="question-prompt"
+              autoComplete="off"
+              spellCheck={false}
             />
           </div>
         )}
-
         {!submitted && (
-          <button
-            className="submit-button"
-            onClick={handleSubmit}
-            disabled={!selectedAnswer.trim()}
-          >
-            Submit Answer
-          </button>
-        )}
-
-        {submitted && (
-          <div className={`answer-feedback ${isCorrect ? 'correct' : 'incorrect'}`}>
-            <p className="feedback-title">
-              {isCorrect ? '✅ Correct!' : '❌ Not quite'}
-            </p>
-            {!isCorrect && !hasOptions && (
-              <p className="typed-correct-answer">Expected answer: <strong>{question.correctAnswer}</strong></p>
-            )}
-            {!showExplanation && (
-              <button
-                className="show-explanation-button"
-                onClick={() => setShowExplanation(true)}
-              >
-                Show Explanation
-              </button>
-            )}
-            {showExplanation && (
-              <div className="explanation">
-                <p className="explanation-title">Explanation:</p>
-                <FormattedText text={question.explanation} className="explanation-text" />
-                <button className="next-button" onClick={handleNext}>
-                  {questionNumber === totalQuestions ? 'See Results' : 'Next Question'}
-                </button>
-              </div>
-            )}
+          <div className="study-actions">
+            <button
+              className="button button-primary"
+              type="submit"
+              disabled={!selectedAnswer.trim()}
+            >
+              Check answer
+              <ArrowRight aria-hidden="true" />
+            </button>
           </div>
         )}
-      </div>
-    </div>
+        {submitted && (
+          <div
+            ref={feedbackRef}
+            tabIndex={-1}
+            className={`answer-feedback ${isCorrect ? 'correct' : 'incorrect'}`}
+          >
+            <h3>
+              {isCorrect ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}
+              {isCorrect ? 'Correct!' : 'Not quite'}
+            </h3>
+            {!isCorrect && !hasOptions && (
+              <p>
+                Expected answer: <strong>{question.correctAnswer}</strong>
+              </p>
+            )}
+            <FormattedText text={question.explanation} className="explanation-text" />
+            <button
+              type="button"
+              className="button button-primary"
+              onClick={() => onSubmitAnswer(selectedAnswer)}
+            >
+              {questionNumber === totalQuestions ? 'See results' : 'Next question'}
+              <ArrowRight aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </form>
+    </section>
   );
 }

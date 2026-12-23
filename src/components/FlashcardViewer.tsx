@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import type { Flashcard } from '../types';
 import { FormattedText } from './FormattedText';
+import { InfoTooltip } from './InfoTooltip';
 import { Progress } from './StudyUI';
 
 interface FlashcardViewerProps {
@@ -9,6 +10,10 @@ interface FlashcardViewerProps {
   currentIndex: number;
   onNext: () => void;
   onPrevious: () => void;
+  onReveal: (cardId: string) => void;
+  reviewedCount: number;
+  roundComplete: boolean;
+  onRestart: () => void;
 }
 
 export function FlashcardViewer({
@@ -16,6 +21,10 @@ export function FlashcardViewer({
   currentIndex,
   onNext,
   onPrevious,
+  onReveal,
+  reviewedCount,
+  roundComplete,
+  onRestart,
 }: FlashcardViewerProps) {
   const [revealed, setRevealed] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -45,7 +54,32 @@ export function FlashcardViewer({
 
   return (
     <section className="flashcard-viewer" aria-label="Flashcard practice">
-      <Progress current={currentIndex + 1} total={flashcards.length} label="Card" />
+      <Progress
+        current={currentIndex + 1}
+        total={flashcards.length}
+        label="Card"
+        progressValue={reviewedCount}
+        annotation={
+          <>
+            <span role="status">
+              {roundComplete
+                ? 'Flashcard round complete!'
+                : `${reviewedCount} of ${flashcards.length} reviewed`}
+            </span>
+            <InfoTooltip label="About flashcard rounds">
+              Reveal every card once to complete a round. Visiting a card without revealing its
+              answer does not count.
+            </InfoTooltip>
+          </>
+        }
+      />
+      {roundComplete && (
+        <div className="round-complete">
+          <button className="button button-secondary" onClick={onRestart}>
+            Start another round
+          </button>
+        </div>
+      )}
       <article className="flashcard panel">
         <p className="section-label">Question</p>
         <h2 ref={heading} tabIndex={-1} className="flashcard-prompt">
@@ -74,7 +108,10 @@ export function FlashcardViewer({
           className="button button-secondary reveal-button"
           aria-expanded={revealed}
           aria-controls="flashcard-answer"
-          onClick={() => setRevealed((value) => !value)}
+          onClick={() => {
+            if (!revealed) onReveal(card.id);
+            setRevealed(!revealed);
+          }}
         >
           {revealed ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
           {revealed ? 'Hide answer' : 'Show answer'}

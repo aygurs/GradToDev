@@ -1,6 +1,8 @@
 import { ArrowLeft, ChevronRight, Layers, CircleHelp } from 'lucide-react';
 import type { TopicSummary } from '../types';
 import { getCategory } from '../data/library';
+import type { ReactNode } from 'react';
+import { ProgressBar } from './ProgressBar';
 import { BookCover } from './BookCover';
 
 import { topicHref } from '../utils/navigation';
@@ -14,7 +16,7 @@ export function TopicHeader({
 }) {
   const category = getCategory(topic.id);
   return (
-    <header className="study-header">
+    <header className="study-header topic-header">
       <nav aria-label="Breadcrumb" className="breadcrumbs">
         <a href="#/">Topic library</a>
         <ChevronRight aria-hidden="true" />
@@ -64,10 +66,14 @@ export function Progress({
   current,
   total,
   label,
+  annotation,
+  progressValue,
 }: {
   current: number;
   total: number;
   label: string;
+  annotation?: ReactNode;
+  progressValue?: number;
 }) {
   return (
     <div className="study-progress">
@@ -75,9 +81,15 @@ export function Progress({
         <span>
           {label} {current} of {total}
         </span>
-        <span>{total ? Math.round((current / total) * 100) : 0}%</span>
+        <span className="study-progress-annotation">
+          {annotation ?? `${total ? Math.round((current / total) * 100) : 0}%`}
+        </span>
       </div>
-      <progress aria-label={`${label} position`} value={current} max={total || 1} />
+      <ProgressBar
+        label={progressValue === undefined ? `${label} position` : `${label} round coverage`}
+        value={progressValue ?? current}
+        max={total}
+      />
     </div>
   );
 }

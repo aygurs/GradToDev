@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import type { TopicSummary } from '../types';
+import { TopicProgress } from '../features/progress/TopicProgress';
 import { BookCover } from './BookCover';
 import { topicHref } from '../utils/navigation';
 
@@ -14,6 +15,7 @@ export function TopicCard({ topic }: { topic: TopicSummary }) {
             {topic.flashcardCount} flashcards <span aria-hidden="true">·</span>{' '}
             {topic.questionCount} questions
           </p>
+          <TopicProgress topic={topic} />
           <span className="topic-action">
             Start studying <ArrowRight aria-hidden="true" />
           </span>

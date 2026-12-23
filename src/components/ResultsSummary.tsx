@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { CheckCircle2, XCircle, RotateCcw, ArrowRight } from 'lucide-react';
 import type { QuizResult } from '../types';
 import { FormattedText } from './FormattedText';
+import { MasteryProgress } from '../features/mastery/MasteryProgress';
 import { topicHref } from '../utils/navigation';
 
 export function ResultsSummary({
@@ -52,6 +53,9 @@ export function ResultsSummary({
             {correct} of {results.length} correct
           </span>
         </div>
+      </div>
+      <div className="panel">
+        <MasteryProgress topicId={topicId} topicTitle={topicTitle} detailed showSyncMessage />
       </div>
       <h2 className="section-heading">Question review</h2>
       <ol className="review-list">

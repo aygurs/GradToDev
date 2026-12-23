@@ -60,7 +60,14 @@ There are two ways to study:
 - **Flashcards:** Work through definitions, explanations and code examples at your own pace.
 - **Questions:** Take a 25-question quiz for each topic, with a mixture of multiple-choice, typed-answer, true/false and scenario-based questions. You'll get feedback as you go and can review your answers at the end.
 
+- **My progress:** See how much of each topic you've covered, how many flashcard rounds and quizzes you've finished, and your best quiz score. Progress is saved in your browser as a guest or synced across devices when signed in. Accounts are optional.
+- **Shareable profiles:** Create an optional public study profile, feature up to four earned badges, and choose whether to share your learning totals. Profiles are private by default.
+- **Achievements:** Earn nine study badges for milestones like completing your first topic, scoring 100% on a quiz and mastering the library. See what you have unlocked and what to work towards next.
+- **Revision guidance:** Work through five spaced review stages using flashcards and quizzes. Get a suggested review date and see which topics need more practice, rather than just racing through the library.
+
 I wanted the questions to go beyond memorising syntax or definitions. A lot of them involve reading code, figuring out what went wrong or deciding how you would approach a problem in a real project.
+
+Optional accounts and private profiles are now supported when Supabase is configured. Profile and account data is cached with TanStack Query, so returning to those pages does not need to fetch fresh data every time. Signed-in progress is saved to Supabase, including study activity and completed sessions. Guest coverage can be imported explicitly. See the [Supabase setup guide](docs/supabase-setup.md) and [feature roadmap](docs/progress-roadmap.md).
 
 ## A few things I focused on
 
@@ -101,7 +108,7 @@ I tried to keep the project straightforward, without adding extra architectural 
   <img src="docs/lighthouse-scores.svg" alt="Lighthouse audit: 100 Performance, 100 Accessibility, 100 Best Practices and 100 SEO" width="880" />
 </div>
 
-I'm really happy that GradToDev achieved **100 in all four Lighthouse categories** on both desktop and mobile in the latest local production build.
+I'm really happy that GradToDev achieved **100 in all four Lighthouse categories** on both desktop and mobile in the earlier UI refresh production build. These results predate the account and progress features.
 
 | Metric | Desktop | Mobile |
 | :--- | ---: | ---: |
@@ -118,6 +125,7 @@ I'm really happy that GradToDev achieved **100 in all four Lighthouse categories
 
 | Technology | Used for |
 | :--- | :--- |
+| TanStack Query | Server-data caching, background refresh and prefetching |
 | React + TypeScript | Components, state and interaction |
 | Vite | Development, production builds and code splitting |
 | CSS | Shared design tokens, Flexbox and Grid |

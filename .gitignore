@@ -26,3 +26,8 @@ dist-ssr
 # Playwright
 playwright-report/
 test-results/
+
+# Local configuration (publishable key is frontend-visible; never store secret keys here)
+.env
+.env.*
+!.env.example

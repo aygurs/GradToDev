@@ -3,9 +3,11 @@ import { loadTopic } from '../data/topics';
 import type { StudyMode, Topic, TopicSummary } from '../types';
 import { TopicHeader } from '../components/StudyUI';
 import { FlashcardsPage } from './FlashcardsPage';
+import { useProgress } from '../features/progress/ProgressProvider';
 import { QuestionsPage } from './QuestionsPage';
 
 export function TopicStudyPage({ topic, mode }: { topic: TopicSummary; mode: StudyMode }) {
+  const { status, retry, persistent } = useProgress();
   const [content, setContent] = useState<Topic>();
   const [failed, setFailed] = useState(false);
 
@@ -25,9 +27,21 @@ export function TopicStudyPage({ topic, mode }: { topic: TopicSummary; mode: Stu
   }, [topic]);
 
   return (
-    <div className="page study-page">
+    <div className="page study-page topic-study-page">
       <TopicHeader topic={topic} mode={mode} />
       <div className="study-body">
+        {status === 'error' && (
+          <div className="panel round-status">
+            <p role="status">
+              {persistent
+                ? 'Progress is waiting to sync. You can keep studying.'
+                : 'Progress could not be saved. Keep this page open and retry.'}
+            </p>
+            <button className="button button-secondary" onClick={retry}>
+              Retry sync
+            </button>
+          </div>
+        )}
         {failed ? (
           <div className="panel" role="alert">
             <p>Study materials could not load. Please reload the page to try again.</p>

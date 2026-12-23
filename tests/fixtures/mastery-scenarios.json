@@ -1,0 +1,36 @@
+[
+  {
+    "name": "a fresh deck and a spaced passing quiz are required",
+    "events": [
+      { "type": "quiz", "day": "2026-01-01", "score": 100, "stage": 0, "due": null, "ready": false },
+      { "type": "deck", "day": "2026-01-01", "stage": 0, "due": null, "ready": true },
+      { "type": "quiz", "day": "2026-01-01", "score": 80, "stage": 1, "due": "2026-01-02", "ready": false },
+      { "type": "deck", "day": "2026-01-01", "stage": 1, "due": "2026-01-02", "ready": true },
+      { "type": "quiz", "day": "2026-01-01", "score": 100, "stage": 1, "due": "2026-01-02", "ready": true },
+      { "type": "quiz", "day": "2026-01-02", "score": 100, "stage": 2, "due": "2026-01-05", "ready": false },
+      { "type": "quiz", "day": "2026-01-05", "score": 100, "stage": 2, "due": "2026-01-05", "ready": false },
+      { "type": "deck", "day": "2026-01-05", "stage": 2, "due": "2026-01-05", "ready": true },
+      { "type": "quiz", "day": "2026-01-05", "score": 84, "stage": 3, "due": "2026-01-12", "ready": false },
+      { "type": "deck", "day": "2026-01-12", "stage": 3, "due": "2026-01-12", "ready": true },
+      { "type": "quiz", "day": "2026-01-12", "score": 92, "stage": 4, "due": "2026-01-26", "ready": false },
+      { "type": "deck", "day": "2026-01-26", "stage": 4, "due": "2026-01-26", "ready": true },
+      { "type": "quiz", "day": "2026-01-26", "score": 100, "stage": 5, "due": "2026-02-25", "ready": false },
+      { "type": "deck", "day": "2026-02-25", "stage": 5, "due": "2026-02-25", "ready": true },
+      { "type": "quiz", "day": "2026-02-25", "score": 80, "stage": 5, "due": "2026-03-27", "ready": false }
+    ]
+  },
+  {
+    "name": "a difficult quiz steps back at most once per day and allows recovery",
+    "events": [
+      { "type": "deck", "day": "2026-12-30", "stage": 0, "due": null, "ready": true },
+      { "type": "quiz", "day": "2026-12-30", "score": 100, "stage": 1, "due": "2026-12-31", "ready": false },
+      { "type": "deck", "day": "2026-12-31", "stage": 1, "due": "2026-12-31", "ready": true },
+      { "type": "quiz", "day": "2026-12-31", "score": 80, "stage": 2, "due": "2027-01-03", "ready": false },
+      { "type": "quiz", "day": "2027-01-01", "score": 76, "stage": 1, "due": "2027-01-02", "ready": false },
+      { "type": "quiz", "day": "2027-01-01", "score": 40, "stage": 1, "due": "2027-01-02", "ready": false },
+      { "type": "deck", "day": "2027-01-01", "stage": 1, "due": "2027-01-02", "ready": true },
+      { "type": "quiz", "day": "2027-01-01", "score": 100, "stage": 1, "due": "2027-01-02", "ready": true },
+      { "type": "quiz", "day": "2027-01-02", "score": 100, "stage": 2, "due": "2027-01-05", "ready": false }
+    ]
+  }
+]

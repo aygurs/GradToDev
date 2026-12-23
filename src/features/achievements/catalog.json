@@ -1,0 +1,39 @@
+[
+  {
+    "id": "first-chapter",
+    "name": "First chapter",
+    "description": "Complete your first topic by finishing both study modes."
+  },
+  {
+    "id": "bookworm",
+    "name": "Bookworm",
+    "description": "Review every flashcard in one complete round."
+  },
+  { "id": "quiz-champion", "name": "Quiz champion", "description": "Complete a full topic quiz." },
+  {
+    "id": "perfect-score",
+    "name": "Perfect score",
+    "description": "Score 100% on a completed quiz."
+  },
+  {
+    "id": "dedicated-learner",
+    "name": "Dedicated learner",
+    "description": "Complete 10 flashcard rounds and 10 quizzes in the same topic."
+  },
+  {
+    "id": "subject-specialist",
+    "name": "Subject specialist",
+    "description": "Complete every topic in any one category."
+  },
+  {
+    "id": "curious-mind",
+    "name": "Curious mind",
+    "description": "Study at least one card or question in every topic."
+  },
+  { "id": "consistency", "name": "Consistency", "description": "Study on 7 different days." },
+  {
+    "id": "gradtodev-scholar",
+    "name": "GradToDev scholar",
+    "description": "Reach mastery stage 5 in every topic."
+  }
+]

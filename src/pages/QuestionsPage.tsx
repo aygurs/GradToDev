@@ -1,3 +1,4 @@
+import { useProgress } from '../features/progress/ProgressProvider';
 import { useState } from 'react';
 import type { Topic, QuizResult } from '../types';
 import { QuestionCard } from '../components/QuestionCard';
@@ -26,6 +27,8 @@ const shuffleQuestionOptions = (questions: Topic['questions']) =>
   }));
 
 export function QuestionsPage({ topic }: QuestionsPageProps) {
+  const { dispatch } = useProgress(topic.id);
+  const [sessionId, setSessionId] = useState(() => crypto.randomUUID());
   const [shuffledQuestions, setShuffledQuestions] = useState(() =>
     shuffleQuestionOptions(topic.questions),
   );
@@ -53,6 +56,13 @@ export function QuestionsPage({ topic }: QuestionsPageProps) {
     setQuizResults(updatedResults);
 
     if (isLastQuestion) {
+      dispatch({
+        type: 'complete-quiz',
+        sessionId,
+        topicId: topic.id,
+        correct: updatedResults.filter((answer) => answer.isCorrect).length,
+        total: shuffledQuestions.length,
+      });
       setQuizComplete(true);
     } else {
       setCurrentQuestionIndex((previousIndex) => previousIndex + 1);
@@ -60,6 +70,7 @@ export function QuestionsPage({ topic }: QuestionsPageProps) {
   };
 
   const handleRetakeQuiz = () => {
+    setSessionId(crypto.randomUUID());
     setShuffledQuestions(shuffleQuestionOptions(topic.questions));
     setCurrentQuestionIndex(0);
     setQuizResults([]);
@@ -79,6 +90,15 @@ export function QuestionsPage({ topic }: QuestionsPageProps) {
       question={currentQuestion}
       questionNumber={currentQuestionIndex + 1}
       totalQuestions={shuffledQuestions.length}
+      onCheckAnswer={(answer) =>
+        dispatch({
+          type: 'answer-question',
+          topicId: topic.id,
+          questionId: currentQuestion.id,
+          sessionId,
+          answer,
+        })
+      }
       onSubmitAnswer={handleSubmitAnswer}
     />
   ) : (

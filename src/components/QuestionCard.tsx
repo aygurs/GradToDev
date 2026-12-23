@@ -10,6 +10,7 @@ interface QuestionCardProps {
   questionNumber: number;
   totalQuestions: number;
   onSubmitAnswer: (answer: string) => void;
+  onCheckAnswer: (answer: string) => void;
 }
 
 export function QuestionCard({
@@ -17,6 +18,7 @@ export function QuestionCard({
   questionNumber,
   totalQuestions,
   onSubmitAnswer,
+  onCheckAnswer,
 }: QuestionCardProps) {
   const [selectedAnswer, setSelectedAnswer] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -39,7 +41,10 @@ export function QuestionCard({
         className="question-content panel"
         onSubmit={(event) => {
           event.preventDefault();
-          if (!submitted && selectedAnswer.trim()) setSubmitted(true);
+          if (!submitted && selectedAnswer.trim()) {
+            setSubmitted(true);
+            onCheckAnswer(selectedAnswer);
+          }
         }}
       >
         <h2 ref={promptRef} tabIndex={-1} className="question-title">
@@ -95,6 +100,7 @@ export function QuestionCard({
               aria-describedby="question-prompt"
               autoComplete="off"
               spellCheck={false}
+              maxLength={2000}
             />
           </div>
         )}
